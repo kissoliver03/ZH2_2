@@ -23,7 +23,7 @@ public class RoleRepository extends Repository {
 
             ArrayList<RoleEntity> roles = new ArrayList<>();
             ResultSet rs = stmt.executeQuery();
-            if(rs.next()) {
+            while(rs.next()) {
                 RoleEntity role = new RoleEntity();
                 role.setId(rs.getLong("ID"));
                 role.setCode(rs.getString("code"));
