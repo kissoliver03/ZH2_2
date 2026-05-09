@@ -16,6 +16,30 @@ public class RoleEntity {
         return Objects.equals(id, that.id) && Objects.equals(code, that.code) && Objects.equals(description, that.description);
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public void setCode(String code) {
+        this.code = code;
+    }
+
     @Override
     public int hashCode() {
         int result = Objects.hashCode(id);

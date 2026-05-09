@@ -26,11 +26,31 @@
           <td><c:out value="${food.foodName}"/></td>
           <td><c:out value="${food.price}"/></td>
           <td>
-            <button type="button">Rendelt adag</button>
+            <button type="button" onclick="getById('${food.foodName}', ${food.id})">Rendelt adag</button>
           </td>
         </tr>
       </c:forEach>
       </tbody>
     </table>
   </div>
+  <script>
+    async function getById(foodName, foodId) {
+      let request = new XMLHttpRequest();
+
+      request.open("GET", "${pageContext.request.contextPath}/api/food/portion/" + foodId);
+
+      request.setRequestHeader('Content-Type', 'application/json');
+      request.onloadend = function(){
+        if(request.status === 200){
+          let obj = JSON.parse(request.responseText);
+          window.alert("A " + foodName + " ételből rendelt adag: " + obj);
+        }
+        else{
+          window.alert("Hiba történt!");
+        }
+      }
+
+      request.send();
+    }
+  </script>
 </t:page>

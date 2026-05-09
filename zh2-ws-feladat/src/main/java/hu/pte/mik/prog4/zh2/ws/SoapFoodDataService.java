@@ -1,9 +1,12 @@
 package hu.pte.mik.prog4.zh2.ws;
 
+import jakarta.jws.WebService;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
+@WebService(endpointInterface = "hu.pte.mik.prog4.zh2.ws.FoodDataService")
 public class SoapFoodDataService implements FoodDataService {
 
     private final Map<String, Long> map = new HashMap<>();
