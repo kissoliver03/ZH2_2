@@ -113,6 +113,7 @@
                         <wsdlFile>FoodDataService.wsdl</wsdlFile>
                     </wsdlFiles>
                     <sourceDestDir>${basedir}/target/generated</sourceDestDir>
+<!--                    <packageName>hu.pte.mik.prog4.zh2.ws.generated</packageName> IF NEEDED-->
                 </configuration>
             </plugin>
         </plugins>
