@@ -16,7 +16,7 @@ public class RoleRepository extends Repository {
     public List<RoleEntity> findRolesByUser(UserEntity userEntity) {
         try(Connection connection = this.getConnection();
         PreparedStatement stmt = connection.prepareStatement(
-                "SELECT r.ID, r.code, r.description FROM role r JOIN user_role ur ON r.ID = ur.role_id JOIN user u ON u.ID = ur.user_id WHERE r.ID = ?"
+                "SELECT r.ID, r.code, r.description FROM role r JOIN user_role ur ON r.ID = ur.role_id JOIN user u ON u.ID = ur.user_id WHERE u.ID = ?"
         )) {
 
             stmt.setLong(1, userEntity.getId());
